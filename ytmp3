@@ -1,0 +1,15 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# ytmp3 - Easy YouTube to MP3 converter for Termux
+# Usage: ytmp3 [youtube_url] [output_dir]
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_SCRIPT="$SCRIPT_DIR/yt_to_mp3.py"
+
+# Check if Python script exists
+if [ ! -f "$PYTHON_SCRIPT" ]; then
+    echo "Error: yt_to_mp3.py not found in $SCRIPT_DIR"
+    exit 1
+fi
+
+# Run the Python script with all arguments
+python "$PYTHON_SCRIPT" "$@"
